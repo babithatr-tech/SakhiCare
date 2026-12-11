@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Owner Setup - SakhiCare</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #fff5f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #e8cbd8;
+        }
+        h2 { color: #c04479; }
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 9px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #c04479;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Create Admin Account</h2>
+
+    <p class="error" th:text="${error}"></p>
+    <p class="success" th:text="${success}"></p>
+
+    <form action="/owner/create-admin" method="post">
+        <input type="password" name="key"
+               placeholder="Owner Secret Key" required>
+
+        <input type="text" name="name"
+               placeholder="Admin Name" required>
+
+        <input type="email" name="email"
+               placeholder="Admin Email" required>
+
+        <input type="password" name="password"
+               placeholder="Admin Password (minimum 8 characters)"
+               minlength="8" required>
+
+        <button type="submit">Create Admin</button>
+    </form>
+</div>
+</body>
+</html>

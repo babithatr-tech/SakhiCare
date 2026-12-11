@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Articles - SakhiCare</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f9;
+            margin: 0;
+            color: #444;
+        }
+
+        header {
+            background: #c04479;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .panel, .article {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #c04479;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .delete {
+            background: #d9534f;
+        }
+
+        h2 {
+            color: #c04479;
+        }
+        .back-dashboard {
+    display: inline-block;
+    margin: 20px 0 25px 7%;
+    padding: 10px 20px;
+    background: #c04479;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.back-dashboard:hover {
+    background: #9f315f;
+    color: white;
+    transform: translateX(-3px);
+    box-shadow: 0 4px 10px rgba(192, 68, 121, 0.25);
+}
+    </style>
+</head>
+
+<body>
+    
+
+<header>
+    <h1>SakhiCare - Admin Panel</h1>
+    <p>Manage Women's Health Awareness Articles</p>
+</header>
+<a href="/admin/dashboard" class="back-dashboard">
+    ← Back to Dashboard
+</a>
+
+<div class="container">
+
+    <div class="panel">
+        <h2>Add New Article</h2>
+
+        <form action="/admin/articles/add" method="post">
+            <input type="text" name="title"
+                   placeholder="Enter article title" required>
+
+            <textarea name="description"
+                      placeholder="Enter article description"
+                      rows="4" required></textarea>
+
+            <button type="submit">Add Article</button>
+        </form>
+    </div>
+
+    <h2>Available Articles</h2>
+
+    <div th:if="${#lists.isEmpty(articles)}">
+        <p>No articles have been added yet.</p>
+    </div>
+
+    <div class="article" th:each="article : ${articles}">
+        <p th:text="${article}"></p>
+
+        <form action="/admin/articles/delete" method="post">
+            <input type="hidden" name="title" th:value="${#strings.substringBefore(article,' - ')}">
+            <button type="submit" class="delete">Delete Article</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

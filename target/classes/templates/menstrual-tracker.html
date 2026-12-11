@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cycle Tracker | SakhiCare</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8fa;
+            color: #49363d;
+        }
+        header {
+            background: #96365f;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header h2 { margin: 0; }
+        header a { color: white; text-decoration: none; }
+        main { max-width: 950px; margin: 35px auto; padding: 0 18px; }
+        .intro { text-align: center; margin-bottom: 28px; }
+        .intro h1 { color: #96365f; }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            border: 1px solid #f1dce5;
+            box-shadow: 0 5px 18px rgba(100,50,70,.05);
+        }
+        h2 { color: #96365f; margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 7px; }
+        input[type="date"], input[type="number"] {
+            width: 100%;
+            max-width: 420px;
+            padding: 12px;
+            border: 1px solid #dfc6d0;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+        .symptoms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            margin: 12px 0;
+        }
+        .symptoms label {
+            font-weight: normal;
+            margin: 0;
+        }
+        button, .button {
+            display: inline-block;
+            border: 0;
+            background: #c04479;
+            color: white;
+            padding: 12px 21px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        button:hover, .button:hover { background: #96365f; }
+        .delete-btn {
+            background: #8b6b77;
+            padding: 8px 15px;
+            font-size: 12px;
+        }
+        .estimate {
+            background: #fff0f5;
+            border-left: 5px solid #c04479;
+        }
+        .notice {
+            background: #fff8e9;
+            border-left: 5px solid #d5a13d;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #665b49;
+            margin-top: 20px;
+        }
+        .message {
+            background: #eaf7ed;
+            color: #28633a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .error {
+            background: #fff0f0;
+            color: #a33333;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .record {
+            border-bottom: 1px solid #f0e2e8;
+            padding: 17px 0;
+        }
+        .record:last-child { border-bottom: 0; }
+        .muted { color: #806c73; font-size: 14px; }
+        @media(max-width: 600px) {
+            main { margin-top: 20px; }
+            .card { padding: 19px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌸 SakhiCare</h2>
+    <a th:href="@{/student/dashboard}">← Student Dashboard</a>
+</header>
+
+<main>
+
+    <div class="intro">
+        <h1>My Cycle Tracker 🌷</h1>
+        <p class="muted">
+            A private space to understand and keep track of your menstrual cycle.
+        </p>
+    </div>
+
+    <div th:if="${session.trackerMessage != null}"
+         class="message"
+         th:text="${session.trackerMessage}">
+    </div>
+
+    <div th:if="${session.trackerError != null}"
+         class="error"
+         th:text="${session.trackerError}">
+    </div>
+
+    <section class="card estimate">
+        <h2>Estimated Next Period</h2>
+
+        <div th:if="${nextPeriod != null}">
+            <h3 th:text="${#temporals.format(nextPeriod, 'dd MMMM yyyy')}">
+                Estimated date
+            </h3>
+            <p class="muted">
+                This estimate is based on your most recently recorded period
+                and selected cycle length.
+            </p>
+        </div>
+
+        <p th:if="${nextPeriod == null}" class="muted">
+            Add your first period record to see an estimated date here.
+        </p>
+
+        <p class="muted">
+            Predictions are estimates only. Menstrual cycles can naturally vary.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Record Your Period</h2>
+        <p class="muted">
+            Enter the first day of your period and your usual cycle length.
+        </p>
+
+        <form th:action="@{/student/menstrual-tracker/save}" method="post">
+
+            <label for="periodStartDate">First day of your period</label>
+            <input type="date"
+                   id="periodStartDate"
+                   name="periodStartDate"
+                   th:max="${today}"
+                   required>
+
+            <label for="cycleLength">Your cycle length (days)</label>
+            <input type="number"
+                   id="cycleLength"
+                   name="cycleLength"
+                   min="15"
+                   max="60"
+                   value="28"
+                   required>
+
+            <label>Symptoms (optional)</label>
+            <div class="symptoms">
+                <label><input type="checkbox" name="symptoms" value="Cramps"> Cramps</label>
+                <label><input type="checkbox" name="symptoms" value="Headache"> Headache</label>
+                <label><input type="checkbox" name="symptoms" value="Mood changes"> Mood changes</label>
+                <label><input type="checkbox" name="symptoms" value="Bloating"> Bloating</label>
+                <label><input type="checkbox" name="symptoms" value="Fatigue"> Fatigue</label>
+                <label><input type="checkbox" name="symptoms" value="Other"> Other</label>
+            </div>
+
+            <button type="submit">Save My Record ♡</button>
+        </form>
+
+        <div class="notice">
+            Your tracker is optional. Only you can view and delete your records
+            through your student account. Do not use this estimate for
+            contraception or medical decisions.
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>My Previous Cycle Dates</h2>
+
+        <div th:if="${#lists.isEmpty(records)}">
+            <p class="muted">
+                No records yet. Your saved cycle dates will appear here.
+            </p>
+        </div>
+
+        <div th:each="record : ${records}" class="record">
+            <strong>
+                Period started:
+                <span th:text="${record.period_start_date}"></span>
+            </strong>
+
+            <p class="muted">
+                Cycle length:
+                <span th:text="${record.cycle_length}"></span> days
+            </p>
+
+            <p class="muted"
+               th:if="${record.symptoms != null and !#strings.isEmpty(record.symptoms)}">
+                Symptoms:
+                <span th:text="${record.symptoms}"></span>
+            </p>
+
+            <form th:action="@{/student/menstrual-tracker/delete/{id}(id=${record.id})}"
+                  method="post"
+                  onsubmit="return confirm('Delete this cycle record?');">
+                <button type="submit" class="delete-btn">Delete Record</button>
+            </form>
+        </div>
+    </section>
+
+    <p style="text-align:center;margin:30px;">
+        <a th:href="@{/student/dashboard}" style="color:#c04479;">
+            ← Back to Student Dashboard
+        </a>
+    </p>
+
+</main>
+
+</body>
+</html>

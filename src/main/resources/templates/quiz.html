@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SakhiCare Quiz</title>
+<style>
+body {
+    margin:0;
+    padding:25px;
+    background:#fff5f9;
+    font-family:Arial,sans-serif;
+    color:#444;
+}
+.container {max-width:750px;margin:auto;}
+h1 {color:#c04479;text-align:center;}
+.info {text-align:center;color:#a33365;}
+.question {
+    background:white;
+    padding:22px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 3px 12px #ead8e0;
+}
+label {display:block;padding:10px;cursor:pointer;}
+button {
+    background:#c04479;
+    color:white;
+    padding:14px 25px;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+.error {color:red;text-align:center;}
+.progress-bg {
+    height:12px;
+    background:#f0dce5;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0 25px;
+}
+.progress-fill {
+    height:100%;
+    width:0;
+    background:#c04479;
+    transition:width .3s;
+}
+a {color:#c04479;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🌸 Women's Health Quiz</h1>
+
+<p class="info">
+    <strong th:text="${topic}"></strong> |
+    <strong th:text="${difficulty}"></strong> Level
+</p>
+
+<p id="progressText">0 of 5 answered</p>
+<div class="progress-bg">
+    <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<p class="error" th:if="${errorMessage}"
+   th:text="${errorMessage}"></p>
+
+<form action="/quiz/submit" method="post" id="quizForm">
+
+<div class="question" th:each="q, stat : ${questions}">
+    <h3>
+        <span th:text="${stat.count}"></span>.
+        <span th:text="${q.question}"></span>
+    </h3>
+
+    <label th:each="option, optStat : ${q.options}">
+        <input type="radio"
+               th:name="${'answers[' + stat.index + ']'}"
+               th:value="${optStat.index}"
+               required
+               onchange="updateProgress()">
+        <span th:text="${option}"></span>
+    </label>
+</div>
+
+<div style="text-align:center">
+    <button type="submit">Submit Answers</button>
+</div>
+
+</form>
+
+<p style="text-align:center;margin-top:25px">
+    <a href="/student/dashboard">← Back to Dashboard</a>
+</p>
+
+</div>
+
+<script>
+function updateProgress() {
+    const total = 5;
+    let answered = 0;
+
+    for (let i = 0; i < total; i++) {
+        if (document.querySelector(
+            'input[name="answers[' + i + ']"]:checked')) {
+            answered++;
+        }
+    }
+
+    document.getElementById("progressText").textContent =
+        answered + " of " + total + " answered";
+
+    document.getElementById("progressFill").style.width =
+        (answered / total * 100) + "%";
+}
+</script>
+
+</body>
+</html>

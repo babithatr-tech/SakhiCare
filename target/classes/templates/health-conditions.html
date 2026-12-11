@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Conditions | SakhiCare</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff5f9;
+            color: #493541;
+        }
+
+        header {
+            background: #c04479;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c04479;
+        }
+
+        .intro {
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .notice {
+            background: #ffe5ef;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .condition {
+            background: white;
+            padding: 24px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px #ead3df;
+            border-left: 5px solid #c04479;
+        }
+
+        .condition h2 {
+            color: #c04479;
+            margin-top: 0;
+        }
+
+        .condition h3 {
+            color: #9c456b;
+            margin-bottom: 5px;
+        }
+
+        .condition p {
+            line-height: 1.7;
+            margin-top: 5px;
+        }
+
+        .condition ul {
+            line-height: 1.8;
+        }
+
+        .sources {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        .sources a {
+            color: #b43c72;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #795d6d;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            .condition {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SakhiCare 🌸</h2>
+
+    <a th:href="${session.userRole == 'ADMIN'}
+        ? @{/admin/dashboard}
+        : @{/student/dashboard}">
+        ← Back to Dashboard
+    </a>
+</header>
+
+<main>
+
+    <h1>Understanding Health Conditions 🌷</h1>
+
+    <p class="intro">
+        Knowledge helps us understand our bodies and recognise
+        when something needs attention. Explore these common
+        women's health conditions and learn about their signs
+        and the importance of timely care.
+    </p>
+
+    <div class="notice">
+        <strong>Remember:</strong> This page provides general
+        educational information. Symptoms alone cannot confirm
+        a medical condition. Always consult a qualified healthcare
+        professional for diagnosis and treatment.
+    </div>
+
+    <!-- PCOS AND PCOD -->
+    <section class="condition" id="pcos">
+        <h2>1. PCOS and PCOD</h2>
+
+        <p>
+            PCOS (Polycystic Ovary Syndrome) is a hormonal condition
+            that can affect the ovaries, menstrual cycles and overall
+            health. PCOD is a commonly used term, often used
+            interchangeably with PCOS.
+        </p>
+
+        <h3>Common Signs</h3>
+        <ul>
+            <li>Irregular or missed periods.</li>
+            <li>Acne or oily skin.</li>
+            <li>Excess facial or body hair.</li>
+            <li>Hair thinning on the scalp.</li>
+            <li>Difficulty with ovulation in some individuals.</li>
+        </ul>
+
+        <h3>Possible Factors</h3>
+        <p>
+            Hormonal imbalance, insulin resistance and genetic
+            factors may play a role. The exact cause is not fully
+            understood.
+        </p>
+
+        <h3>When to Seek Help</h3>
+        <p>
+            Consult a doctor if periods are frequently irregular,
+            you notice unusual hair growth or acne, or you have
+            concerns about fertility.
+        </p>
+    </section>
+
+    <!-- ANAEMIA -->
+    <section class="condition" id="anaemia">
+        <h2>2. Anaemia</h2>
+
+        <p>
+            Anaemia occurs when the body does not have enough
+            healthy red blood cells or haemoglobin to carry
+            sufficient oxygen to its tissues. Iron deficiency
+            is one common cause.
+        </p>
+
+        <h3>Common Signs</h3>
+        <ul>
+            <li>Unusual tiredness and weakness.</li>
+            <li>Dizziness or headaches.</li>
+            <li>Pale skin.</li>
+            <li>Shortness of breath.</li>
+            <li>Difficulty concentrating.</li>
+        </ul>
+
+        <h3>Possible Causes</h3>
+        <p>
+            Iron deficiency, blood loss including heavy periods,
+            vitamin deficiencies and certain medical conditions
+            can cause anaemia.
+        </p>
+
+        <h3>When to Seek Help</h3>
+        <p>
+            If you experience persistent tiredness, dizziness
+            or breathlessness, consult a healthcare professional.
+            A blood test can help identify anaemia. Do not start
+            iron supplements without appropriate advice.
+        </p>
+    </section>
+
+    <!-- ENDOMETRIOSIS -->
+    <section class="condition" id="endometriosis">
+        <h2>3. Endometriosis</h2>
+
+        <p>
+            Endometriosis is a condition in which tissue similar
+            to the lining of the uterus grows outside the uterus.
+            It can cause pain and sometimes fertility difficulties.
+        </p>
+
+        <h3>Common Signs</h3>
+        <ul>
+            <li>Severe menstrual cramps.</li>
+            <li>Chronic pain in the lower abdomen or pelvis.</li>
+            <li>Pain during or after sexual activity.</li>
+            <li>Pain while passing urine or stools, especially during periods.</li>
+            <li>Difficulty becoming pregnant in some individuals.</li>
+        </ul>
+
+        <h3>Possible Factors</h3>
+        <p>
+            The exact cause is not fully understood. Family history
+            and other biological factors may contribute.
+        </p>
+
+        <h3>When to Seek Help</h3>
+        <p>
+            Do not ignore severe period pain or pelvic pain that
+            affects daily activities. A gynaecologist can assess
+            the symptoms and discuss suitable care.
+        </p>
+    </section>
+
+    <!-- BREAST HEALTH -->
+    <section class="condition" id="breast">
+        <h2>4. Breast Health</h2>
+
+        <p>
+            Breast health awareness means understanding what is
+            normal for your body and noticing unusual changes.
+            Breast changes can happen naturally due to hormones
+            and different stages of life.
+        </p>
+
+        <h3>Changes to Notice</h3>
+        <ul>
+            <li>A new lump or thickening in the breast or underarm.</li>
+            <li>Unusual changes in breast size or shape.</li>
+            <li>Changes in the skin, such as dimpling or redness.</li>
+            <li>Nipple discharge that is unusual, especially bloody discharge.</li>
+            <li>A newly inverted nipple or persistent nipple changes.</li>
+        </ul>
+
+        <h3>Healthy Awareness</h3>
+        <p>
+            Become familiar with how your breasts normally look
+            and feel. Breast lumps are not always cancerous, but
+            new or unusual changes should not be ignored.
+        </p>
+
+        <h3>When to Seek Help</h3>
+        <p>
+            Consult a healthcare professional if you notice a
+            new lump, unusual discharge or any persistent breast
+            change.
+        </p>
+    </section>
+
+    <!-- MENTAL HEALTH -->
+    <section class="condition" id="mental">
+        <h2>5. Mental Health</h2>
+
+        <p>
+            Mental health includes our emotional, psychological
+            and social well-being. Stress, anxiety and depression
+            can affect anyone and deserve attention just like
+            physical health.
+        </p>
+
+        <h3>Possible Warning Signs</h3>
+        <ul>
+            <li>Persistent sadness or frequent mood changes.</li>
+            <li>Excessive worry or fear.</li>
+            <li>Changes in sleep or appetite.</li>
+            <li>Loss of interest in activities.</li>
+            <li>Difficulty concentrating or managing daily tasks.</li>
+        </ul>
+
+        <h3>Factors That May Affect Mental Health</h3>
+        <p>
+            Academic pressure, relationship difficulties, stress,
+            life changes, biological factors and traumatic
+            experiences can affect mental well-being.
+        </p>
+
+        <h3>When to Seek Help</h3>
+        <p>
+            If emotional difficulties persist or affect daily life,
+            speak with a counsellor or qualified mental health
+            professional. If you may harm yourself or are in
+            immediate danger, seek urgent help from local
+            emergency services or a trusted person.
+        </p>
+    </section>
+
+    <!-- REPRODUCTIVE HEALTH -->
+    <section class="condition" id="reproductive">
+        <h2>6. Reproductive Health</h2>
+
+        <p>
+            Reproductive health is about physical, emotional and
+            social well-being in matters related to the reproductive
+            system. It includes menstrual health, fertility,
+            contraception, consent and prevention of infections.
+        </p>
+
+        <h3>Important Things to Understand</h3>
+        <ul>
+            <li>Understand menstrual and reproductive changes.</li>
+            <li>Learn about contraception and pregnancy prevention.</li>
+            <li>Understand consent and personal boundaries.</li>
+            <li>Know about sexually transmitted infections (STIs).</li>
+            <li>Seek reliable information about reproductive health.</li>
+        </ul>
+
+        <h3>Healthy Practices</h3>
+        <p>
+            Maintain personal hygiene, practise safer sex,
+            understand available contraception options and
+            attend appropriate health check-ups.
+        </p>
+
+        <h3>When to Seek Help</h3>
+        <p>
+            Consult a healthcare professional for unusual
+            discharge, persistent pelvic pain, concerns about
+            menstrual changes, possible infections or questions
+            about contraception.
+        </p>
+    </section>
+
+    <div class="sources">
+        <h3 style="color:#c04479;">Learn More from Reliable Sources</h3>
+        <ul>
+            <li>
+                <a href="https://www.who.int/health-topics"
+                   target="_blank" rel="noopener">
+                    World Health Organization (WHO)
+                </a>
+            </li>
+            <li>
+                <a href="https://www.nhs.uk/conditions/"
+                   target="_blank" rel="noopener">
+                    NHS – Health Conditions
+                </a>
+            </li>
+            <li>
+                <a href="https://www.cdc.gov/"
+                   target="_blank" rel="noopener">
+                    Centers for Disease Control and Prevention (CDC)
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</main>
+
+<footer>
+    SakhiCare | Learn. Understand. Empower. 🌸
+</footer>
+
+</body>
+</html>

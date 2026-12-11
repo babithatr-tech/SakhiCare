@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Review - SakhiCare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f9;
+            padding: 25px;
+            color: #333;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        h1 { color: #c04479; text-align: center; }
+        .item {
+            padding: 20px;
+            margin: 18px 0;
+            border: 1px solid #ead3dd;
+            border-radius: 10px;
+        }
+        .correct { color: #168044; font-weight: bold; }
+        .wrong { color: #c62828; font-weight: bold; }
+        .explanation {
+            background: #fff5f9;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        a {
+            display: inline-block;
+            background: #c04479;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 10px 5px 0 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Review Your Quiz</h1>
+    <p>Here you can review every question, your answer and the correct answer.</p>
+
+    <div class="item" th:each="item, iter : ${review}">
+        <h3>
+            Question <span th:text="${iter.index + 1}"></span>
+        </h3>
+
+        <p th:text="${item.question}"></p>
+
+        <p>
+            Your answer:
+            <span th:text="${item.selectedAnswer}"
+                  th:class="${item.isCorrect} ? 'correct' : 'wrong'"></span>
+        </p>
+
+        <p>
+            Correct answer:
+            <span class="correct" th:text="${item.correctAnswer}"></span>
+        </p>
+
+        <p class="explanation">
+            <strong>Explanation:</strong>
+            <span th:text="${item.explanation}"></span>
+        </p>
+    </div>
+
+    <a href="/quiz">Take a New Quiz</a>
+    <a href="/student/dashboard">Back to Dashboard</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz History - SakhiCare</title>
+<style>
+body{font-family:Arial;background:#fff5f9;margin:0;padding:25px;color:#444}
+.container{max-width:850px;margin:auto}
+h1,h2{color:#c04479}
+.card{background:white;padding:22px;margin:18px 0;border-radius:13px;box-shadow:0 3px 12px #ead8e0}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #f0dce5}
+th{color:#a33365}
+a{color:#c04479;text-decoration:none}
+.button{display:inline-block;background:#c04479;color:white;padding:12px 18px;border-radius:8px;margin:8px 5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>📊 My Quiz Performance</h1>
+
+<div class="card">
+<h2>🏆 Best Scores</h2>
+<p th:if="${#lists.isEmpty(bestScores)}">No quiz attempts yet.</p>
+<table th:unless="${#lists.isEmpty(bestScores)}">
+<thead>
+<tr><th>Topic</th><th>Level</th><th>Best Score</th></tr>
+</thead>
+<tbody>
+<tr th:each="item : ${bestScores}">
+<td th:text="${item.topic}"></td>
+<td th:text="${item.difficulty}"></td>
+<td th:text="${#numbers.formatDecimal(item.best_percentage,1,1) + '%'}"></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>📝 Previous Attempts</h2>
+<p th:if="${#lists.isEmpty(attempts)}">You haven't attempted any quizzes yet.</p>
+
+<table th:unless="${#lists.isEmpty(attempts)}">
+<thead>
+<tr>
+<th>Topic</th>
+<th>Level</th>
+<th>Score</th>
+<th>Date</th>
+<th>Certificate</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="item : ${attempts}">
+<td th:text="${item.topic}"></td>
+<td th:text="${item.difficulty}"></td>
+<td th:text="${item.score + '/' + item.total_questions}"></td>
+<td th:text="${item.completed_at}"></td>
+<td>
+<a th:if="${item.percentage >= 80}"
+   th:href="@{/quiz/certificate/{id}(id=${item.id})}">View</a>
+<span th:unless="${item.percentage >= 80}">—</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<a class="button" href="/quiz">Take Another Quiz</a>
+<a class="button" href="/student/dashboard">Dashboard</a>
+
+</div>
+</body>
+</html>

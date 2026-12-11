@@ -1,0 +1,70 @@
+/* =================================
+   SAKHICARE - GLOBAL DESIGN SYSTEM
+   ================================= */
+
+:root {
+    --primary: #C47791;
+    --primary-dark: #A95775;
+    --primary-light: #F8E8EE;
+
+    --background: #FFFFFF;
+    --surface: #FFF9FB;
+
+    --text-primary: #343039;
+    --text-secondary: #77717A;
+
+    --border: #EEE5E9;
+    --success: #52866C;
+    --danger: #C45C68;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --shadow: 0 4px 18px rgba(70, 40, 55, 0.06);
+}
+
+/* Basic foundation */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text-primary);
+    background: var(--background);
+    line-height: 1.6;
+}
+
+/* Common reusable components */
+
+.sc-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.sc-button {
+    display: inline-block;
+    padding: 11px 22px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sc-button:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+.sc-muted {
+    color: var(--text-secondary);
+}

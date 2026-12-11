@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard - SakhiCare</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #fff5f9;
+    color: #49313c;
+}
+
+header {
+    background: #c04479;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px #ead8e0;
+}
+
+header h2 { margin: 0; }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.admin-label {
+    background: #ffffff30;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.welcome {
+    padding: 35px 7% 15px;
+}
+
+.welcome h1 {
+    color: #a33365;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.section-heading {
+    padding: 20px 7% 5px;
+}
+
+.section-heading h2 { color: #a33365; }
+
+.section-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 18px 7% 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #f3dce7;
+    box-shadow: 0 4px 14px #ead8e080;
+}
+
+.stat-card .icon {
+    font-size: 27px;
+}
+
+.stat-card h2 {
+    color: #a33365;
+    font-size: 32px;
+    margin: 12px 0 5px;
+}
+
+.stat-card p {
+    color: #777;
+    margin: 0;
+}
+
+.pending-card {
+    border: 2px solid #e6a2bd;
+    background: #fff0f5;
+}
+
+.pending-card h2 { color: #bd285f; }
+
+.pending-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #a33365;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px 7% 35px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    border: 1px solid #f4dce7;
+    box-shadow: 0 4px 14px #ead8e080;
+    display: flex;
+    flex-direction: column;
+}
+
+.card .emoji {
+    font-size: 32px;
+}
+
+.card h3 {
+    color: #c04479;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #777;
+    line-height: 1.6;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.card a, .main-button {
+    display: inline-block;
+    align-self: flex-start;
+    background: #c04479;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.card a:hover, .main-button:hover {
+    background: #a33365;
+}
+
+footer {
+    background: #f8e1eb;
+    text-align: center;
+    padding: 22px;
+    color: #8c4564;
+    margin-top: 20px;
+}
+
+@media(max-width:850px) {
+    .stats, .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .stats, .cards {
+        grid-template-columns: 1fr;
+    }
+
+    header { padding: 18px 5%; }
+    .welcome { padding: 25px 5%; }
+    .header-right { gap: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>SakhiCare 💗</h2>
+
+    <div class="header-right">
+        <span class="admin-label">Administrator Portal</span>
+        <a href="/">⌂ Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</header>
+
+<section class="welcome">
+    <h1>Welcome, Administrator! 🌷</h1>
+    <p>
+        Manage SakhiCare's students, health education resources,
+        anonymous questions and learning activities from one place.
+    </p>
+</section>
+
+<div class="section-heading">
+    <h2>📊 Dashboard Overview</h2>
+    <p>Live statistics from your SakhiCare database.</p>
+</div>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <div class="icon">👩‍🎓</div>
+        <h2 th:text="${totalStudents}">0</h2>
+        <p>Total Registered Students</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="icon">📚</div>
+        <h2 th:text="${totalArticles}">0</h2>
+        <p>Published Articles</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="icon">💬</div>
+        <h2 th:text="${totalQuestions}">0</h2>
+        <p>Total Student Questions</p>
+    </div>
+
+    <div class="stat-card pending-card">
+        <div class="icon">📩</div>
+        <h2 th:text="${unansweredQuestions}">0</h2>
+        <p>Unanswered Questions</p>
+        <a class="pending-link" href="/admin/questions">
+            Review Questions →
+        </a>
+    </div>
+
+    <div class="stat-card">
+        <div class="icon">❓</div>
+        <h2 th:text="${totalFaqs}">0</h2>
+        <p>Frequently Asked Questions</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="icon">🏆</div>
+        <h2 th:text="${totalQuizAttempts}">0</h2>
+        <p>Total Quiz Attempts</p>
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <h2>✨ Management Centre</h2>
+    <p>Manage all important portal activities.</p>
+</div>
+
+<section class="cards">
+
+    <div class="card">
+        <div class="emoji">💬</div>
+        <h3>Question Management</h3>
+        <p>
+            Review anonymous student questions, moderate submissions
+            and provide answers.
+        </p>
+        <a href="/admin/questions">Manage Questions →</a>
+    </div>
+
+    <div class="card">
+        <div class="emoji">📚</div>
+        <h3>Article Management</h3>
+        <p>
+            Create, edit and delete educational articles
+            for students.
+        </p>
+        <a href="/admin/articles">Manage Articles →</a>
+    </div>
+
+    <div class="card">
+        <div class="emoji">❓</div>
+        <h3>FAQ Management</h3>
+        <p>
+            Maintain frequently asked questions and their
+            answers for the awareness section.
+        </p>
+        <a href="/awareness">View Awareness →</a>
+    </div>
+
+</section>
+
+<footer>
+    SakhiCare 💗 | Administrator Management Portal
+    <br><br>
+    Learn • Understand • Empower
+</footer>
+
+</body>
+</html>

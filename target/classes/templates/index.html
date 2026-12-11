@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SakhiCare | Your Health, Your Safe Space</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fffaf9;
+            color: #49363d;
+            line-height: 1.7;
+        }
+
+        :root {
+            --pink: #c04479;
+            --dark-pink: #96365f;
+            --light-pink: #fbe8ef;
+            --cream: #fffaf5;
+            --text: #49363d;
+            --muted: #806c73;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 19px 8%;
+            background: rgba(255,250,249,0.96);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 18px rgba(120,60,80,0.06);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--pink);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink);
+        }
+
+        .login-btn {
+            background: var(--pink);
+            color: white !important;
+            padding: 10px 23px;
+            border-radius: 25px;
+        }
+
+        .login-btn:hover {
+            background: var(--dark-pink);
+        }
+
+        .hero {
+            min-height: 590px;
+            padding: 85px 8%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(120deg, #fff0f4, #fffaf5 65%, #f9e5ec);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--dark-pink);
+            background: #f9dce7;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero h1 {
+            font-size: clamp(43px, 6vw, 69px);
+            line-height: 1.13;
+            color: #633b4c;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--pink);
+        }
+
+        .hero p {
+            max-width: 580px;
+            font-size: 17px;
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn, .secondary-btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .primary-btn {
+            background: var(--pink);
+            color: white;
+            box-shadow: 0 8px 20px rgba(192,68,121,0.2);
+        }
+
+        .primary-btn:hover {
+            background: var(--dark-pink);
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 1.5px solid var(--pink);
+            color: var(--pink);
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: 9%;
+            top: 18%;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f9d5e2, #e9a9c2);
+            opacity: 0.65;
+        }
+
+        .hero-decoration::before {
+            content: "♡";
+            position: absolute;
+            font-size: 220px;
+            color: white;
+            left: 65px;
+            top: 45px;
+        }
+
+        .tagline {
+            text-align: center;
+            padding: 25px 15px;
+            background: #96365f;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-style: italic;
+        }
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 45px;
+        }
+
+        .section-heading .small-title {
+            color: var(--pink);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 39px;
+            color: #633b4c;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .why-section {
+            background: white;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .why-card {
+            padding: 30px 25px;
+            border-radius: 18px;
+            background: #fff8f8;
+            border: 1px solid #f6e5eb;
+            text-align: center;
+        }
+
+        .why-icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .why-card h3 {
+            font-size: 21px;
+            color: #753d56;
+            margin-bottom: 9px;
+        }
+
+        .why-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .features-section {
+            background: #fff5f6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px 22px;
+            border: 1px solid #f4e2e9;
+            transition: 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(120,60,80,0.09);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: var(--light-pink);
+            border-radius: 16px;
+            font-size: 27px;
+            margin-bottom: 19px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: #753d56;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+            min-height: 85px;
+        }
+
+        .feature-card a {
+            display: inline-block;
+            margin-top: 17px;
+            color: var(--pink);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .topics-section {
+            background: white;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .topic-card {
+            padding: 25px 18px;
+            border-radius: 16px;
+            text-align: center;
+            background: #fff8f8;
+            border: 1px solid #f4e2e9;
+        }
+
+        .topic-card span {
+            font-size: 32px;
+        }
+
+        .topic-card h3 {
+            color: #753d56;
+            font-size: 19px;
+            margin: 12px 0 5px;
+        }
+
+        .topic-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .join-section {
+            text-align: center;
+            background: linear-gradient(120deg, #f9e3eb, #fff4ef);
+        }
+
+        .join-section h2 {
+            color: #633b4c;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .join-section p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        footer {
+            background: #633b4c;
+            color: #fff0f4;
+            padding: 50px 8% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 35px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        footer h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        footer p, footer a {
+            font-size: 13px;
+            color: #f4dce5;
+        }
+
+        footer a {
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #f4dce5;
+        }
+
+        @media(max-width: 900px) {
+            .hero-decoration {
+                right: -100px;
+                opacity: 0.25;
+            }
+
+            .features-grid, .topic-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .nav-links .nav-about,
+            .nav-links .nav-topics {
+                display: none;
+            }
+
+            .hero {
+                min-height: 530px;
+                padding: 65px 7%;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .section-heading h2 {
+                font-size: 31px;
+            }
+
+            .why-grid, .features-grid, .topic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card p {
+                min-height: auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .join-section h2 {
+                font-size: 29px;
+            }
+
+            .tagline {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <a href="/" class="logo">♡ SakhiCare</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#about" class="nav-about">About</a>
+        <a href="#topics" class="nav-topics">Explore</a>
+        <a th:href="@{/login}" class="login-btn">Login / Sign In</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">WELCOME TO SAKHICARE ♡</span>
+
+        <h1>
+            Your Health.<br>
+            Your Questions.<br>
+            <span>Your Safe Space.</span>
+        </h1>
+
+        <p>
+            Understanding your health should never feel confusing or uncomfortable.
+            SakhiCare is a women's health and hygiene awareness platform where you
+            can learn, ask questions anonymously and make informed choices about your well-being.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#topics" class="primary-btn">Explore Health Topics →</a>
+            <a href="#about" class="secondary-btn">Learn More</a>
+        </div>
+    </div>
+
+    <div class="hero-decoration"></div>
+</header>
+
+<!-- TAGLINE -->
+<div class="tagline">
+    A safe space to learn, understand and take charge of your health.
+</div>
+
+<!-- ABOUT / WHY SAKHICARE -->
+<section class="why-section" id="about">
+    <div class="section-heading">
+        <span class="small-title">ABOUT SAKHICARE</span>
+        <h2>Why SakhiCare?</h2>
+        <p>
+            Every woman deserves access to clear, reliable and understandable
+            health information. SakhiCare makes learning about women's health
+            easier, more comfortable and more accessible.
+        </p>
+    </div>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon">🌷</div>
+            <h3>A Safe Space</h3>
+            <p>
+                Learn about personal health topics in a supportive,
+                respectful and judgement-free environment.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">💗</div>
+            <h3>Knowledge & Confidence</h3>
+            <p>
+                Understand your body, clear common misconceptions
+                and make informed health decisions.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🌸</div>
+            <h3>Learn at Your Pace</h3>
+            <p>
+                Explore educational content, take quizzes and
+                find answers whenever you are ready.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+    <div class="section-heading">
+        <span class="small-title">WHAT WE OFFER</span>
+        <h2>Everything You Need to Learn & Grow</h2>
+        <p>
+            Explore the tools and resources available through SakhiCare.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Health Education</h3>
+            <p>
+                Explore easy-to-understand information about menstrual health,
+                hygiene, nutrition and women's well-being.
+            </p>
+            <a th:href="@{/login}">Explore topics →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Anonymous Questions</h3>
+            <p>
+                Ask questions without displaying your identity
+                and read answers provided by administrators.
+            </p>
+            <a th:href="@{/login}">Ask a question →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Interactive Quizzes</h3>
+            <p>
+                Test your knowledge, discover what you have learned
+                and build confidence through health quizzes.
+            </p>
+            <a th:href="@{/login}">Take a quiz →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Trusted Resources</h3>
+            <p>
+                Discover educational resources and links to
+                recognised health organisations.
+            </p>
+            <a href="#sources">View sources →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- HEALTH TOPICS -->
+<section class="topics-section" id="topics">
+    <div class="section-heading">
+        <span class="small-title">EXPLORE & DISCOVER</span>
+        <h2>Start With What Matters to You</h2>
+        <p>
+            Explore important areas of women's health and everyday well-being.
+        </p>
+    </div>
+
+    <div class="topic-grid">
+        <div class="topic-card">
+            <span>🌺</span>
+            <h3>Menstrual Health</h3>
+            <p>Understand periods, cycles, symptoms and menstrual hygiene.</p>
+        </div>
+
+        <div class="topic-card">
+            <span>🫧</span>
+            <h3>Personal Hygiene</h3>
+            <p>Learn healthy everyday hygiene and self-care practices.</p>
+        </div>
+
+        <div class="topic-card">
+            <span>🥗</span>
+            <h3>Nutrition</h3>
+            <p>Discover balanced nutrition and healthy eating habits.</p>
+        </div>
+
+        <div class="topic-card">
+            <span>🌼</span>
+            <h3>Health Awareness</h3>
+            <p>Learn about important women's health conditions and prevention.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="join-section">
+    <h2>Your Health Deserves Attention.</h2>
+    <p>
+        Take the first step towards understanding your body and caring for yourself.
+    </p>
+    <a th:href="@{/login}" class="primary-btn">Enter SakhiCare →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+
+        <div>
+            <div class="footer-brand">♡ SakhiCare</div>
+            <p>
+                A women's health and hygiene awareness platform
+                created to encourage knowledge, confidence and well-being.
+            </p>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <a href="/">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#topics">Health Topics</a>
+            <a th:href="@{/login}">Login</a>
+        </div>
+
+        <div>
+            <h3>Information</h3>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#contact">Contact</a>
+            <a href="#sources">Health Sources</a>
+        </div>
+
+        <div>
+            <h3>Our Purpose</h3>
+            <p>Learn with confidence. Ask without fear. Take care of yourself.</p>
+        </div>
+
+    </div>
+
+    <div id="privacy" class="footer-bottom" style="margin-bottom:15px;">
+        Privacy: Please avoid sharing personal or identifying information
+        in public questions. Use SakhiCare's features responsibly.
+    </div>
+
+    <div id="contact" class="footer-bottom" style="margin-bottom:15px;">
+        Contact: For website-related queries, please contact the SakhiCare project team.
+    </div>
+
+    <div id="sources" class="footer-bottom" style="margin-bottom:15px;">
+        Health information references:
+        <a href="https://www.who.int/health-topics" target="_blank" rel="noopener">World Health Organization</a>
+        <a href="https://www.mohfw.gov.in/" target="_blank" rel="noopener">Ministry of Health and Family Welfare, India</a>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 SakhiCare. All Rights Reserved.
+        <br>
+        Your Health. Your Questions. Your Safe Space. ♡
+    </div>
+</footer>
+
+</body>
+</html>
