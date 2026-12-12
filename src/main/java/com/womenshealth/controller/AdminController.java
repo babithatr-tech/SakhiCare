@@ -26,6 +26,10 @@ public class AdminController {
         if (!"ADMIN".equals(session.getAttribute("userRole"))) {
             return "redirect:/login";
         }
+        model.addAttribute(
+    "isOwner",
+    "OWNER".equals(session.getAttribute("accountType"))
+);
 
         model.addAttribute("totalStudents",
                 getCount("SELECT COUNT(*) FROM users WHERE LOWER(role) = 'student'"));

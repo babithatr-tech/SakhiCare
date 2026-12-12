@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Admins | SakhiCare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff7fa;
+            color: #40343a;
+        }
+
+        .header {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f2e4eb;
+        }
+
+        .brand {
+            color: #c04479;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .back {
+            color: #a43b6a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #c04479;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 30px;
+            color: #392d34;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #82747c;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #f0e2e9;
+            border-radius: 15px;
+            padding: 27px;
+            box-shadow: 0 5px 20px rgba(120, 60, 85, 0.045);
+        }
+
+        .card h2 {
+            font-size: 19px;
+            color: #493640;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #91818a;
+            line-height: 1.5;
+            margin-bottom: 23px;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #574650;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #eadce3;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #fffdfE;
+            color: #40343a;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #c04479;
+            box-shadow: 0 0 0 3px rgba(192, 68, 121, 0.09);
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #c04479;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: #a93467;
+        }
+
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid #f2e8ed;
+        }
+
+        .admin-item:last-child {
+            border-bottom: none;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #fbe8f0;
+            color: #bd467a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .admin-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-email {
+            color: #92838b;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .role {
+            display: inline-block;
+            background: #fcecf3;
+            color: #ad3d70;
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 7px;
+        }
+
+        .delete-btn {
+            background: #fff;
+            border: 1px solid #efd4df;
+            color: #bd4a70;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .delete-btn:hover {
+            background: #fff0f4;
+            border-color: #bd4a70;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 10px;
+            color: #95858e;
+            font-size: 14px;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 14px;
+            background: #fff5f8;
+            border-radius: 9px;
+            color: #8d6174;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .header {
+                padding: 16px 5%;
+            }
+
+            .admin-item {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">SakhiCare</div>
+    <a href="/admin/dashboard" class="back">
+        ← Back to Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div class="eyebrow">Administration</div>
+        <h1>Manage Administrators</h1>
+        <p class="subtitle">
+            Manage your SakhiCare team, create administrator accounts
+            and control access to the administration portal.
+        </p>
+    </section>
+
+    <div class="layout">
+
+        <section class="card">
+            <h2>Add New Administrator</h2>
+            <p class="description">
+                Create a new account for someone who needs access
+                to the SakhiCare admin dashboard.
+            </p>
+
+            <form action="/owner/add-admin" method="post">
+
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" name="name"
+                           placeholder="Enter full name" required>
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Minimum 8 characters"
+                           minlength="8" required>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    + Create Administrator
+                </button>
+
+            </form>
+
+            <div class="note">
+                <strong>Access information</strong><br>
+                Newly created administrators can access the admin
+                dashboard. Only the Owner can manage administrator
+                accounts.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Administrator Accounts</h2>
+            <p class="description">
+                View and manage the existing SakhiCare administrators.
+            </p>
+
+            <div th:if="${not #lists.isEmpty(admins)}">
+
+                <div class="admin-item" th:each="admin : ${admins}">
+
+                    <div class="admin-info">
+                        <div class="avatar"
+                             th:text="${#strings.substring(admin.fullName, 0, 1).toUpperCase()}">
+                            A
+                        </div>
+
+                        <div>
+                            <div class="admin-name"
+                                 th:text="${admin.fullName}">
+                                Administrator
+                            </div>
+
+                            <div class="admin-email"
+                                 th:text="${admin.email}">
+                                admin@example.com
+                            </div>
+
+                            <span class="role">ADMIN</span>
+                        </div>
+                    </div>
+
+                    <form action="/owner/delete-admin" method="post"
+                          onsubmit="return confirm('Are you sure you want to remove this administrator?');">
+
+                        <input type="hidden" name="email"
+                               th:value="${admin.email}">
+
+                        <button type="submit" class="delete-btn">
+                            Remove
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+            <div class="empty"
+                 th:if="${#lists.isEmpty(admins)}">
+                No administrator accounts found.
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+</body>
+</html>

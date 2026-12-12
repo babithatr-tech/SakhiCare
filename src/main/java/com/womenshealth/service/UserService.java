@@ -45,6 +45,10 @@ public class UserService {
 
         userRepository.save(student);
     }
+    public boolean isOwner(String email) {
+    if (email == null) return false;
+    return userRepository.isOwner(email.trim().toLowerCase());
+}
 
     public boolean loginStudent(String email, String password) {
         if (email == null || password == null) return false;
@@ -57,16 +61,16 @@ public class UserService {
     }
 
     public boolean loginAdmin(String email, String password) {
-        if (email == null || password == null) return false;
+    if (email == null || password == null) return false;
 
-        String normalizedEmail = email.trim().toLowerCase();
+    String normalizedEmail = email.trim().toLowerCase();
 
-        String hash = userRepository.findPasswordHashByEmail(normalizedEmail);
+    String hash = userRepository.findPasswordHashByEmail(normalizedEmail);
 
-        if (hash == null || !passwordEncoder.matches(password, hash))
-            return false;
+    if (hash == null || !passwordEncoder.matches(password, hash))
+        return false;
 
-        // Only accept accounts whose database role is ADMIN.
-        return userRepository.isAdmin(normalizedEmail);
-    }
+    return userRepository.isAdmin(normalizedEmail)
+            || userRepository.isOwner(normalizedEmail);
+}
 }

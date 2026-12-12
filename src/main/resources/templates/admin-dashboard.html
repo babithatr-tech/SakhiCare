@@ -193,6 +193,36 @@ footer {
     .welcome { padding: 25px 5%; }
     .header-right { gap: 12px; }
 }
+.manage-admin-link {
+    display: block;
+    background: #fff5f9;
+    border: 1px solid #f0d5e2;
+    border-left: 4px solid #c04479;
+    border-radius: 10px;
+    padding: 17px 20px;
+    color: #c04479;
+    text-decoration: none;
+    margin: 15px 0;
+    transition: 0.2s ease;
+}
+
+.manage-admin-link:hover {
+    background: #fceaf2;
+    border-color: #c04479;
+}
+
+.manage-admin-link span {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.manage-admin-link small {
+    display: block;
+    color: #897580;
+    margin-top: 5px;
+    font-size: 12px;
+}
 </style>
 </head>
 
@@ -263,6 +293,12 @@ footer {
     </div>
 
 </section>
+<a th:if="${session.accountType == 'OWNER'}"
+   href="/owner/manage-admins"
+   class="manage-admin-link">
+    <span>Manage Administrators</span>
+    <small>Create and manage admin accounts</small>
+</a>
 
 <div class="section-heading">
     <h2>✨ Management Centre</h2>

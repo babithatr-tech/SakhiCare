@@ -29,14 +29,18 @@ public class LoginController {
             Model model) {
 
         if ("admin".equalsIgnoreCase(role)
-                && userService.loginAdmin(email, password)) {
+        && userService.loginAdmin(email, password)) {
 
-            session.setAttribute("loggedInUser",
-                    email.trim().toLowerCase());
-            session.setAttribute("userRole", "ADMIN");
+    session.setAttribute("loggedInUser", email.trim().toLowerCase());
+    session.setAttribute("userRole", "ADMIN");
 
-            return "redirect:/admin/dashboard";
-        }
+    session.setAttribute(
+        "accountType",
+        userService.isOwner(email) ? "OWNER" : "ADMIN"
+    );
+
+    return "redirect:/admin/dashboard";
+}
 
         if ("student".equalsIgnoreCase(role)
                 && userService.loginStudent(email, password)) {
